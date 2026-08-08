@@ -23,7 +23,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 const searchCache = new Map();
-const CACHE_TTL = 10 * 60 * 1000;
+const CACHE_TTL = 60 * 60 * 1000;
+const pendingRequests = new Map();
 
 function getCached(key) {
   const entry = searchCache.get(key);
@@ -35,6 +36,21 @@ function getCached(key) {
 function setCache(key, data) {
   searchCache.set(key, { data, timestamp: Date.now() });
 }
+
+function dedupRequest(key, fetchFn) {
+  if (pendingRequests.has(key)) return pendingRequests.get(key);
+  const promise = fetchFn().finally(() => { pendingRequests.delete(key); });
+  pendingRequests.set(key, promise);
+  return promise;
+}
+
+function clearExpiredCache() {
+  const now = Date.now();
+  for (const [key, entry] of searchCache) {
+    if ((now - entry.timestamp) >= CACHE_TTL) searchCache.delete(key);
+  }
+}
+setInterval(clearExpiredCache, 15 * 60 * 1000);
 
 if (process.env.GOOGLE_CLIENT_ID) {
   passport.serializeUser((user, done) => done(null, user));
@@ -81,28 +97,140 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/api/search', async (req, res) => {
   const query = (req.query.q || '').trim();
   if (!query) return res.status(400).json({ error: 'Missing query' });
+  const page = parseInt(req.query.page) || 0;
 
-  const cacheKey = query.toLowerCase();
+  const cacheKey = 'web:' + query.toLowerCase() + ':p' + page;
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ results: cached, cached: true });
+  if (cached) return res.json({ ...cached, cached: true });
 
   try {
-    const apiUrl = 'https://serpapi.com/search?engine=google&q=' + encodeURIComponent(query) + '&api_key=' + process.env.SERP_API_KEY;
-    const response = await fetch(apiUrl);
-    const data = await response.json();
+    const result = await dedupRequest(cacheKey, async () => {
+      const params = new URLSearchParams({
+        engine: 'google',
+        q: query,
+        api_key: process.env.SERP_API_KEY,
+        num: '20'
+      });
+      if (page > 0) params.set('start', String(page * 10));
+      const response = await fetch('https://serpapi.com/search?' + params.toString());
+      const data = await response.json();
 
-    const results = (data.organic_results || []).map(r => ({
-      title: r.title,
-      link: r.link,
-      snippet: r.snippet,
-      displayed_link: r.displayed_link
-    }));
+      const searchInfo = data.search_information ? {
+        total_results: data.search_information.total_results,
+        time_taken: data.search_information.time_taken_displayed
+      } : null;
 
-    setCache(cacheKey, results);
-    res.json({ results, cached: false });
+      const organic = (data.organic_results || []).map(r => ({
+        title: r.title,
+        link: r.link,
+        snippet: r.snippet,
+        displayed_link: r.displayed_link,
+        sitelinks: (r.sitelinks || {}).inline || (r.sitelinks || {}).expanded || null,
+        rich_snippet: r.rich_snippet || null,
+        position: r.position
+      }));
+
+      const knowledge = data.knowledge_graph ? {
+        title: data.knowledge_graph.title,
+        type: data.knowledge_graph.type,
+        description: data.knowledge_graph.description,
+        source: data.knowledge_graph.source,
+        image: data.knowledge_graph.image,
+        attributes: data.knowledge_graph.attributes || null
+      } : null;
+
+      const answerBox = data.answer_box ? {
+        type: data.answer_box.type,
+        title: data.answer_box.title,
+        answer: data.answer_box.answer,
+        snippet: data.answer_box.snippet,
+        link: data.answer_box.link,
+        source: data.answer_box.source
+      } : null;
+
+      const relatedQuestions = (data.related_questions || []).slice(0, 8).map(q => ({
+        question: q.question,
+        snippet: q.snippet,
+        title: q.title,
+        link: q.link
+      }));
+
+      const relatedSearches = (data.related_searches || []).slice(0, 8).map(s => ({
+        query: s.query,
+        link: s.link
+      }));
+
+      const inlineImages = (data.inline_images || []).slice(0, 12).map(img => ({
+        thumbnail: img.thumbnail,
+        link: img.link,
+        source: img.source
+      }));
+
+      const pagination = data.serpapi_pagination ? {
+        current: data.serpapi_pagination.current,
+        next: data.serpapi_pagination.next,
+        other_pages: data.serpapi_pagination.other_pages || {}
+      } : null;
+
+      return {
+        query,
+        searchInfo,
+        organic,
+        knowledge,
+        answerBox,
+        relatedQuestions,
+        relatedSearches,
+        inlineImages,
+        pagination
+      };
+    });
+
+    setCache(cacheKey, result);
+    res.json({ ...result, cached: false });
   } catch (err) {
     console.error('Search error:', err.message);
     res.status(500).json({ error: 'Search failed' });
+  }
+});
+
+app.get('/api/image-search', async (req, res) => {
+  const query = (req.query.q || '').trim();
+  if (!query) return res.status(400).json({ error: 'Missing query' });
+  const page = parseInt(req.query.page) || 0;
+
+  const cacheKey = 'img:' + query.toLowerCase() + ':p' + page;
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ ...cached, cached: true });
+
+  try {
+    const result = await dedupRequest(cacheKey, async () => {
+      const params = new URLSearchParams({
+        engine: 'google_images',
+        q: query,
+        api_key: process.env.SERP_API_KEY
+      });
+      if (page > 0) params.set('ijn', String(page));
+      const response = await fetch('https://serpapi.com/search?' + params.toString());
+      const data = await response.json();
+
+      const results = (data.images_results || []).map(r => ({
+        title: r.title,
+        original: r.original,
+        thumbnail: r.thumbnail,
+        link: r.link,
+        source: r.source,
+        source_logo: r.source_logo,
+        position: r.position
+      }));
+
+      return { query, results };
+    });
+
+    setCache(cacheKey, result);
+    res.json({ ...result, cached: false });
+  } catch (err) {
+    console.error('Image search error:', err.message);
+    res.status(500).json({ error: 'Image search failed' });
   }
 });
 
