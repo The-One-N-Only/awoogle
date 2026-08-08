@@ -144,51 +144,7 @@ body {
 .toolbar-btn:disabled { opacity: 0.35; cursor: default; }
 .toolbar-btn:disabled:hover { background: none; color: var(--text-muted); }
 
-#btn-awooga {
-  width: auto;
-  padding: 4px 14px;
-  border: 1px solid var(--border);
-  background: var(--elevated);
-  cursor: pointer;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: var(--radius);
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  letter-spacing: 0.5px;
-  position: relative;
-}
-#btn-awooga:hover { border-color: var(--error); color: var(--error); }
-#btn-awooga.active {
-  background: #f8717120;
-  border-color: var(--error);
-  color: var(--error);
-  animation: awoogaPulse 1.5s ease-in-out infinite;
-}
-@keyframes awoogaPulse {
-  0%, 100% { box-shadow: 0 0 4px #f8717140; }
-  50% { box-shadow: 0 0 14px #f87171, 0 0 24px #f8717160; }
-}
 
-#awooga-indicator {
-  display: none;
-  padding: 4px 12px;
-  background: #f8717120;
-  border: 1px solid var(--error);
-  border-radius: var(--radius);
-  color: var(--error);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-#awooga-indicator.show { display: inline-block; }
-
-.awooga-search-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
 #address-bar-wrap {
   flex: 1;
@@ -457,70 +413,9 @@ body {
   width: 100%;
 }
 
-#ntp-results {
-  max-width: 540px;
-  width: 100%;
-  max-height: 300px;
-  overflow-y: auto;
-}
 
-.ntp-result {
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background var(--transition);
-}
-.ntp-result:hover { background: var(--elevated); }
-.ntp-result .ntp-result-title { color: var(--accent); font-size: 14px; }
-.ntp-result .ntp-result-url { color: var(--success); font-size: 11px; }
-.ntp-result .ntp-result-snippet { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
 
-#devtools-panel {
-  display: none;
-  height: 200px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  flex-direction: column;
-}
-#devtools-panel.open { display: flex; }
 
-#devtools-tabs {
-  display: flex;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-
-.dt-tab {
-  padding: 6px 14px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 12px;
-  border-bottom: 2px solid transparent;
-}
-.dt-tab:hover { color: var(--text); }
-.dt-tab.active { color: var(--accent); border-color: var(--accent); }
-
-#devtools-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-  font-size: 12px;
-}
-
-#devtools-content .dt-row {
-  display: flex;
-  gap: 12px;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--border);
-}
-.dt-row .dt-method { width: 50px; color: var(--accent); font-weight: 600; }
-.dt-row .dt-url { flex: 1; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dt-row .dt-status { width: 50px; text-align: right; }
-.dt-row .dt-status.ok { color: var(--success); }
-.dt-row .dt-status.err { color: var(--error); }
 
 #status-bar {
   display: flex;
@@ -546,16 +441,6 @@ body {
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
 #status-right { display: flex; align-items: center; gap: 8px; }
-#cache-badge {
-  background: var(--accent-muted);
-  color: var(--accent);
-  padding: 1px 8px;
-  border-radius: 10px;
-  font-size: 10px;
-  font-weight: 600;
-  display: none;
-}
-#cache-badge.show { display: inline; }
 
 #toast-container {
   position: fixed;
@@ -583,20 +468,7 @@ body {
 .toast.info { border-color: var(--accent); }
 @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-.search-query-badge {
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-bottom: 8px;
-  padding-left: 4px;
-}
 
-#sidebar-header {
-  padding: 8px;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--text);
-  font-weight: 600;
-}
 
 #search-page {
   display: none;
@@ -643,28 +515,7 @@ body {
 .search-mode-tab:hover { color: var(--text); }
 .search-mode-tab.active { color: var(--accent); border-color: var(--accent); }
 
-#search-results-container {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px 20px;
-  display: flex;
-  gap: 24px;
-}
 
-#search-results-main {
-  flex: 1;
-  max-width: 680px;
-  min-width: 0;
-}
-
-#search-results-sidebar {
-  width: 380px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 1100px) {
-  #search-results-sidebar { display: none; }
-}
 
 .search-info {
   color: var(--text-dim);
@@ -718,68 +569,7 @@ body {
 }
 .search-result-sitelinks a:hover { text-decoration: underline; }
 
-.knowledge-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px;
-  margin-bottom: 16px;
-}
 
-.knowledge-panel-img {
-  width: 100%;
-  max-height: 200px;
-  object-fit: contain;
-  border-radius: 4px;
-  margin-bottom: 10px;
-}
-
-.knowledge-panel-title {
-  font-size: 22px;
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.knowledge-panel-type {
-  font-size: 13px;
-  color: var(--text-dim);
-  margin-bottom: 10px;
-}
-
-.knowledge-panel-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.knowledge-panel-attrs {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.knowledge-attr {
-  display: flex;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.knowledge-attr-label {
-  color: var(--text-dim);
-  min-width: 80px;
-}
-
-.knowledge-attr-value {
-  color: var(--text);
-}
-
-.knowledge-panel-source {
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-top: 10px;
-}
 
 .answer-box {
   background: var(--surface);
@@ -979,6 +769,98 @@ body {
   padding: 40px;
   color: var(--text-dim);
 }
+
+.search-spinner-wrap {
+  text-align: center;
+  padding: 60px 40px;
+  color: var(--text-dim);
+}
+
+.search-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+.knowledge-panel-inline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.knowledge-panel-inline-img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.knowledge-panel-inline-title {
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.knowledge-panel-inline-type {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.knowledge-panel-inline-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.knowledge-panel-inline-attrs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.knowledge-attr-inline {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.knowledge-attr-inline-label {
+  color: var(--text-dim);
+  min-width: 80px;
+}
+
+.knowledge-attr-inline-value {
+  color: var(--text);
+}
+
+.knowledge-panel-inline-source {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+#search-results-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+#search-results-main {
+  min-width: 0;
+}
 </style>
 </head>
 <body>
@@ -993,12 +875,10 @@ body {
   <button class="toolbar-btn" id="btn-forward" title="Forward (Alt+Right)" disabled>&#9654;</button>
   <button class="toolbar-btn" id="btn-refresh" title="Refresh (Ctrl+R)">&#8635;</button>
   <button class="toolbar-btn" id="btn-home" title="Home">&#8962;</button>
-  <button id="btn-awooga" title="Awooga Mode">AWOOGA</button>
   <div id="address-bar-wrap">
     <input id="address-bar" type="text" placeholder="Search or enter URL..." spellcheck="false">
   </div>
   <button class="toolbar-btn" id="btn-bookmark" title="Bookmark (Ctrl+D)">&#9734;</button>
-  <button class="toolbar-btn" id="btn-devtools" title="DevTools">&#9881;</button>
   <button id="user-btn">Sign in</button>
 </div>
 
@@ -1009,7 +889,6 @@ body {
     <div id="sidebar-tabs">
       <button class="sidebar-tab active" data-panel="bookmarks">Bookmarks</button>
       <button class="sidebar-tab" data-panel="history">History</button>
-      <button class="sidebar-tab" data-panel="search">Search</button>
     </div>
     <div id="sidebar-panels">
       <div class="sidebar-panel active" id="panel-bookmarks">
@@ -1021,10 +900,6 @@ body {
           <button id="btn-clear-history">Clear all</button>
         </div>
         <div id="history-list" class="empty-state">No history yet</div>
-      </div>
-      <div class="sidebar-panel" id="panel-search">
-        <div id="search-query"></div>
-        <div id="search-results-list" class="empty-state">Search something to see results</div>
       </div>
     </div>
   </div>
@@ -1054,14 +929,10 @@ body {
       </div>
       <div class="section-title">Recently Visited</div>
       <div id="recent-links"></div>
-      <div id="ntp-results"></div>
     </div>
     <div id="search-page">
       <div id="search-page-header">
-        <div class="awooga-search-header">
-          <span id="search-page-query"></span>
-          <span id="awooga-indicator">AWOOGA</span>
-        </div>
+        <span id="search-page-query"></span>
       </div>
       <div id="search-mode-tabs">
         <button class="search-mode-tab active" data-smode="web">All</button>
@@ -1069,7 +940,6 @@ body {
       </div>
       <div id="search-results-container">
         <div id="search-results-main"></div>
-        <div id="search-results-sidebar"></div>
       </div>
       <div id="image-search-results" style="display:none;">
         <div class="image-grid" id="image-grid"></div>
@@ -1088,14 +958,6 @@ body {
   </div>
 </div>
 
-<div id="devtools-panel">
-  <div id="devtools-tabs">
-    <button class="dt-tab active" data-dtpanel="network">Network</button>
-    <button class="dt-tab" data-dtpanel="info">Info</button>
-  </div>
-  <div id="devtools-content"></div>
-</div>
-
 <div id="status-bar">
   <div id="status-left">
     <span id="status-dot"></span>
@@ -1103,7 +965,6 @@ body {
   </div>
   <div id="status-right">
     <span id="status-url"></span>
-    <span id="cache-badge">[cached]</span>
   </div>
 </div>
 
@@ -1124,18 +985,26 @@ body {
     bookmarks: [],
     history: [],
     searchResults: [],
-    searchCached: false,
     currentSearchQuery: '',
     searchMode: 'web',
     searchData: null,
     imageResults: [],
-    imageCached: false,
     currentSearchPage: 0,
-    awoogaMode: false,
     user: null,
-    settings: { defaultEngine: 'google', homeUrl: '', restoreSession: true },
-    devtoolsRequests: []
+    settings: { defaultEngine: 'google', homeUrl: '', restoreSession: true }
   };
+
+  var searchCacheClient = new Map();
+  var SEARCH_CACHE_MAX = 50;
+
+  function cacheGet(key) { return searchCacheClient.get(key); }
+  function cacheSet(key, data) {
+    if (searchCacheClient.size >= SEARCH_CACHE_MAX) {
+      var firstKey = searchCacheClient.keys().next().value;
+      searchCacheClient.delete(firstKey);
+    }
+    searchCacheClient.set(key, data);
+  }
 
   let tabIdCounter = 0;
   function nextTabId() { return tabIdCounter++; }
@@ -1191,21 +1060,8 @@ body {
     renderRecentLinks();
   }
 
-  function addRequest(method, url, status) {
-    state.devtoolsRequests.unshift({ method, url, status, time: Date.now() });
-    if (state.devtoolsRequests.length > 200) state.devtoolsRequests.length = 200;
-    renderDevtools();
-  }
-
   function apiGet(path) {
-    const t0 = Date.now();
-    return fetch(path).then(r => {
-      addRequest('GET', path, r.status);
-      return r.json().catch(() => null);
-    }).catch(e => {
-      addRequest('GET', path, 'ERR');
-      return null;
-    });
+    return fetch(path).then(r => r.json().catch(() => null)).catch(() => null);
   }
 
   function createTab(url, activate) {
@@ -1290,7 +1146,7 @@ body {
     updateNavButtons();
   }
 
-  function loadPageInFrame(url, tabId) {
+  function loadPageInFrame(url, tabId, skipHistory) {
     let tab = state.tabs.find(t => t.id === tabId);
     if (!tab) return;
     tab.loading = true;
@@ -1310,21 +1166,19 @@ body {
     $('#frame-loading').classList.add('show');
     $('#iframe-error').classList.remove('show');
 
-    addToHistory(url, url, '');
-    addRequest('PROXY', '/proxy?url=' + encodeURIComponent(url), 'PEND');
-
+    if (!skipHistory) addToHistory(url, url, '');
     iframe.src = '/proxy?url=' + encodeURIComponent(url);
     persist();
   }
 
-  function navigateTo(rawInput, tabId) {
+  function navigateTo(rawInput, tabId, skipHistory) {
     const resolvedId = tabId || state.activeTab;
     if (!resolvedId) { createTab(rawInput, true); return; }
     let tab = state.tabs.find(t => t.id === resolvedId);
     if (!tab) return;
     const norm = normalizeUrl(rawInput);
     if (norm) {
-      loadPageInFrame(norm, resolvedId);
+      loadPageInFrame(norm, resolvedId, skipHistory);
       return;
     }
     search(rawInput);
@@ -1334,44 +1188,37 @@ body {
     state.currentSearchQuery = query;
     state.currentSearchPage = page || 0;
     state.searchMode = 'web';
-    state.searchData = null;
     state.imageResults = [];
 
     showSearchPage();
     $('#search-page-query').textContent = query;
-    if (state.awoogaMode) {
-      $('#awooga-indicator').classList.add('show');
-    } else {
-      $('#awooga-indicator').classList.remove('show');
-    }
-    $('#search-results-main').innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:40px;">Searching...</div>';
-    $('#search-results-sidebar').innerHTML = '';
+    $('#search-results-main').innerHTML = '<div class="search-spinner-wrap"><div class="search-spinner"></div><div style="margin-top:12px;color:var(--text-dim);">Searching...</div></div>';
     $('#image-search-results').style.display = 'none';
     $('#search-results-container').style.display = 'flex';
     $$('.search-mode-tab').forEach(t => t.classList.toggle('active', t.dataset.smode === 'web'));
 
-    const awoogaParam = state.awoogaMode ? '&awooga=1' : '';
-    addRequest('SEARCH', '/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam, 'PEND');
+    var cacheKey = 'web:' + query.toLowerCase() + ':p' + (page || 0);
+    var cached = cacheGet(cacheKey);
+    if (cached) {
+      state.searchData = cached;
+      state.searchResults = cached.organic || [];
+      state.currentSearchQuery = cached.query || query;
+      renderSearchPage();
+      return;
+    }
 
-    apiGet('/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam).then(data => {
+    apiGet('/api/search?q=' + encodeURIComponent(query) + '&page=' + (page || 0)).then(data => {
       if (!data || data.error) {
         state.searchData = null;
         state.searchResults = [];
         $('#search-results-main').innerHTML = '<div style="text-align:center;color:var(--error);padding:40px;">Search failed. Please try again.</div>';
         return;
       }
+      cacheSet(cacheKey, data);
       state.searchData = data;
       state.searchResults = data.organic || [];
-      state.searchCached = !!data.cached;
       state.currentSearchQuery = data.query || query;
       renderSearchPage();
-      renderSearchResults();
-      switchSidebar('search');
-      if (state.searchCached) {
-        $('#cache-badge').classList.add('show');
-      } else {
-        $('#cache-badge').classList.remove('show');
-      }
     });
   }
 
@@ -1389,126 +1236,115 @@ body {
   }
 
   function renderSearchPage() {
-    const data = state.searchData;
+    var data = state.searchData;
     if (!data) return;
 
-    const main = $('#search-results-main');
-    const sidebar = $('#search-results-sidebar');
+    var main = $('#search-results-main');
+    var escAttr = function(s) { return s ? s.replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : ''; };
+    var h = '';
 
-    let mainHtml = '';
-    let sidebarHtml = '';
-
-    const escAttr = (s) => s ? s.replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
-
-    // Search info
     if (data.searchInfo) {
-      mainHtml += '<div class="search-info">About ' + (data.searchInfo.total_results || '') + ' results (' + (data.searchInfo.time_taken || '') + ')</div>';
+      h += '<div class="search-info">About ' + (data.searchInfo.total_results || '') + ' results (' + (data.searchInfo.time_taken || '') + ')</div>';
     }
 
-    // Answer box / featured snippet
-    if (data.answerBox) {
-      let ab = data.answerBox;
-      mainHtml += '<div class="answer-box">';
-      if (ab.title) mainHtml += '<div class="answer-box-title">' + escapeHtml(ab.title) + '</div>';
-      mainHtml += '<div class="answer-box-text">' + escapeHtml(ab.answer || ab.snippet || '') + '</div>';
-      if (ab.source || ab.link) mainHtml += '<div class="answer-box-source">Source: ' + escapeHtml(ab.source || ab.link) + '</div>';
-      mainHtml += '</div>';
-    }
-
-    // What the answer box contains
-    if (data.organic.length > 0) {
-      mainHtml += data.organic.map((r, i) => {
-        let html = '<div class="search-result">';
-        html += '<span class="search-result-link">' + escapeHtml(r.displayed_link || r.link) + '</span>';
-        html += '<a class="search-result-title" data-sr-url="' + escAttr(r.link) + '">' + escapeHtml(r.title) + '</a>';
-        html += '<div class="search-result-snippet">' + escapeHtml(r.snippet || '') + '</div>';
-        if (r.sitelinks && r.sitelinks.length > 0) {
-          html += '<div class="search-result-sitelinks">';
-          r.sitelinks.slice(0, 6).forEach(sl => {
-            html += '<a data-sr-url="' + escAttr(sl.link) + '">' + escapeHtml(sl.title) + '</a>';
-          });
-          html += '</div>';
+    // Knowledge panel inline at top
+    if (data.knowledge) {
+      var kg = data.knowledge;
+      h += '<div class="knowledge-panel-inline">';
+      if (kg.image) h += '<img class="knowledge-panel-inline-img" src="' + escAttr(kg.image) + '" alt="" loading="lazy">';
+      h += '<div class="knowledge-panel-inline-title">' + escapeHtml(kg.title) + '</div>';
+      if (kg.type) h += '<div class="knowledge-panel-inline-type">' + escapeHtml(kg.type) + '</div>';
+      if (kg.description) h += '<div class="knowledge-panel-inline-desc">' + escapeHtml(kg.description) + '</div>';
+      if (kg.attributes) {
+        h += '<div class="knowledge-panel-inline-attrs">';
+        for (var key in kg.attributes) {
+          h += '<div class="knowledge-attr-inline"><span class="knowledge-attr-inline-label">' + escapeHtml(key) + '</span><span class="knowledge-attr-inline-value">' + escapeHtml(String(kg.attributes[key])) + '</span></div>';
         }
-        html += '</div>';
-        return html;
-      }).join('');
+        h += '</div>';
+      }
+      if (kg.source) h += '<div class="knowledge-panel-inline-source">Source: ' + escapeHtml(kg.source.name || kg.source.link || kg.source) + '</div>';
+      h += '</div>';
+    }
+
+    // Answer box
+    if (data.answerBox) {
+      var ab = data.answerBox;
+      h += '<div class="answer-box">';
+      if (ab.title) h += '<div class="answer-box-title">' + escapeHtml(ab.title) + '</div>';
+      h += '<div class="answer-box-text">' + escapeHtml(ab.answer || ab.snippet || '') + '</div>';
+      if (ab.source || ab.link) h += '<div class="answer-box-source">Source: ' + escapeHtml(ab.source || ab.link) + '</div>';
+      h += '</div>';
+    }
+
+    // Organic results
+    if (data.organic.length > 0) {
+      data.organic.forEach(function(r) {
+        h += '<div class="search-result">';
+        h += '<span class="search-result-link">' + escapeHtml(r.displayed_link || r.link) + '</span>';
+        h += '<a class="search-result-title" data-sr-url="' + escAttr(r.link) + '">' + escapeHtml(r.title) + '</a>';
+        h += '<div class="search-result-snippet">' + escapeHtml(r.snippet || '') + '</div>';
+        if (r.sitelinks && r.sitelinks.length > 0) {
+          h += '<div class="search-result-sitelinks">';
+          r.sitelinks.slice(0, 6).forEach(function(sl) {
+            h += '<a data-sr-url="' + escAttr(sl.link) + '">' + escapeHtml(sl.title) + '</a>';
+          });
+          h += '</div>';
+        }
+        h += '</div>';
+      });
     } else {
-      mainHtml += '<div style="text-align:center;color:var(--text-dim);padding:40px;">No results found.</div>';
+      h += '<div style="text-align:center;color:var(--text-dim);padding:40px;">No results found.</div>';
     }
 
     // Related questions
     if (data.relatedQuestions && data.relatedQuestions.length > 0) {
-      mainHtml += '<div class="related-questions"><div class="rq-header">People also ask</div>';
-      data.relatedQuestions.forEach((q, i) => {
-        mainHtml += '<div class="rq-item" data-rq-idx="' + i + '" onclick="toggleSearchQuestion(this, ' + i + ')"><span>' + escapeHtml(q.question) + '</span><span style="font-size:18px;color:var(--text-dim);">&#9660;</span><div class="rq-answer">' + escapeHtml(q.snippet || '') + '</div></div>';
+      h += '<div class="related-questions"><div class="rq-header">People also ask</div>';
+      data.relatedQuestions.forEach(function(q, i) {
+        h += '<div class="rq-item" data-rq-idx="' + i + '" onclick="toggleSearchQuestion(this, ' + i + ')"><span>' + escapeHtml(q.question) + '</span><span style="font-size:18px;color:var(--text-dim);">&#9660;</span><div class="rq-answer">' + escapeHtml(q.snippet || '') + '</div></div>';
       });
-      mainHtml += '</div>';
+      h += '</div>';
     }
 
     // Inline images
     if (data.inlineImages && data.inlineImages.length > 0) {
-      mainHtml += '<div class="inline-images"><div class="ii-header">Images</div><div class="ii-grid">';
-      data.inlineImages.forEach(img => {
-        mainHtml += '<div class="ii-item" data-sr-url="' + escAttr(img.link) + '"><img src="' + escAttr(img.thumbnail) + '" alt="" loading="lazy"></div>';
+      h += '<div class="inline-images"><div class="ii-header">Images</div><div class="ii-grid">';
+      data.inlineImages.forEach(function(img) {
+        h += '<div class="ii-item" data-sr-url="' + escAttr(img.link) + '"><img src="' + escAttr(img.thumbnail) + '" alt="" loading="lazy"></div>';
       });
-      mainHtml += '</div></div>';
+      h += '</div></div>';
     }
 
     // Related searches
     if (data.relatedSearches && data.relatedSearches.length > 0) {
-      mainHtml += '<div class="related-searches"><div class="rs-header">Related searches</div><div class="rs-grid">';
-      data.relatedSearches.forEach(rs => {
-        mainHtml += '<div class="rs-item" data-rs-query="' + escAttr(rs.query) + '">' + escapeHtml(rs.query) + '</div>';
+      h += '<div class="related-searches"><div class="rs-header">Related searches</div><div class="rs-grid">';
+      data.relatedSearches.forEach(function(rs) {
+        h += '<div class="rs-item" data-rs-query="' + escAttr(rs.query) + '">' + escapeHtml(rs.query) + '</div>';
       });
-      mainHtml += '</div></div>';
+      h += '</div></div>';
     }
 
     // Pagination
     if (data.pagination && data.pagination.other_pages) {
-      mainHtml += '<div class="search-pagination">';
-      const pages = data.pagination.other_pages;
-      const pageKeys = Object.keys(pages).map(Number).sort((a,b) => a-b);
-      // Show a window around current
-      const current = data.pagination.current;
-      const showPages = [];
-      for (let p = Math.max(1, current - 3); p <= Math.min(pageKeys[pageKeys.length-1] || 1, current + 3); p++) {
-        showPages.push(p);
+      h += '<div class="search-pagination">';
+      var pages = data.pagination.other_pages;
+      var pageKeys = Object.keys(pages).map(Number).sort(function(a,b) { return a - b; });
+      var current = data.pagination.current;
+      for (var p = Math.max(1, current - 3); p <= Math.min(pageKeys[pageKeys.length-1] || 1, current + 3); p++) {
+        h += '<button class="search-page-btn' + (p === current ? ' active' : '') + '" data-search-page="' + p + '">' + p + '</button>';
       }
-      showPages.forEach(p => {
-        mainHtml += '<button class="search-page-btn' + (p === current ? ' active' : '') + '" data-search-page="' + p + '">' + p + '</button>';
-      });
       if (data.pagination.next) {
-        mainHtml += '<button class="search-page-btn" data-search-page="' + (current + 1) + '">Next &gt;</button>';
+        h += '<button class="search-page-btn" data-search-page="' + (current + 1) + '">Next &gt;</button>';
       }
-      mainHtml += '</div>';
+      h += '</div>';
     }
 
-    main.innerHTML = mainHtml;
-
-    // Knowledge panel sidebar
-    if (data.knowledge) {
-      let kg = data.knowledge;
-      sidebarHtml += '<div class="knowledge-panel">';
-      if (kg.image) sidebarHtml += '<img class="knowledge-panel-img" src="' + escAttr(kg.image) + '" alt="" loading="lazy">';
-      sidebarHtml += '<div class="knowledge-panel-title">' + escapeHtml(kg.title) + '</div>';
-      if (kg.type) sidebarHtml += '<div class="knowledge-panel-type">' + escapeHtml(kg.type) + '</div>';
-      if (kg.description) sidebarHtml += '<div class="knowledge-panel-desc">' + escapeHtml(kg.description) + '</div>';
-      if (kg.attributes) {
-        sidebarHtml += '<div class="knowledge-panel-attrs">';
-        for (const [key, val] of Object.entries(kg.attributes)) {
-          sidebarHtml += '<div class="knowledge-attr"><span class="knowledge-attr-label">' + escapeHtml(key) + '</span><span class="knowledge-attr-value">' + escapeHtml(String(val)) + '</span></div>';
-        }
-        sidebarHtml += '</div>';
-      }
-      if (kg.source) sidebarHtml += '<div class="knowledge-panel-source">Source: ' + escapeHtml(kg.source.name || kg.source.link || kg.source) + '</div>';
-      sidebarHtml += '</div>';
-    }
-    sidebar.innerHTML = sidebarHtml;
+    main.innerHTML = h;
   }
 
   function toggleSearchQuestion(el, idx) {
     el.classList.toggle('expanded');
   }
+  window.toggleSearchQuestion = toggleSearchQuestion;
 
   function loadImageSearch(query, page) {
     state.searchMode = 'images';
@@ -1516,26 +1352,26 @@ body {
     $$('.search-mode-tab').forEach(t => t.classList.toggle('active', t.dataset.smode === 'images'));
     $('#search-results-container').style.display = 'none';
     $('#image-search-results').style.display = 'block';
-    $('#image-grid').innerHTML = '<div class="image-loading">Searching images...</div>';
+    $('#image-grid').innerHTML = '<div class="search-spinner-wrap"><div class="search-spinner"></div><div style="margin-top:12px;color:var(--text-dim);">Searching images...</div></div>';
     $('#image-pagination').innerHTML = '';
 
-    const awoogaParam = state.awoogaMode ? '&awooga=1' : '';
-    addRequest('IMGSEARCH', '/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam, 'PEND');
+    var cacheKey = 'img:' + query.toLowerCase() + ':p' + (page || 0);
+    var cached = cacheGet(cacheKey);
+    if (cached && cached.results) {
+      state.imageResults = cached.results;
+      renderImageGrid();
+      return;
+    }
 
-    apiGet('/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam).then(data => {
+    apiGet('/api/image-search?q=' + encodeURIComponent(query) + '&page=' + (page || 0)).then(data => {
       if (!data || !data.results) {
         state.imageResults = [];
         $('#image-grid').innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:40px;">No images found</div>';
         return;
       }
+      cacheSet(cacheKey, data);
       state.imageResults = data.results;
-      state.imageCached = !!data.cached;
       renderImageGrid();
-      if (state.imageCached) {
-        $('#cache-badge').classList.add('show');
-      } else {
-        $('#cache-badge').classList.remove('show');
-      }
     });
   }
 
@@ -1644,28 +1480,6 @@ body {
     updateBookmarkBtn();
   }
 
-  function toggleAwooga() {
-    state.awoogaMode = !state.awoogaMode;
-    const btn = $('#btn-awooga');
-    if (state.awoogaMode) {
-      btn.classList.add('active');
-      btn.textContent = 'AWOOGA ON';
-      showToast('Awooga mode activated - searching explicit & leak sites only', 'error');
-    } else {
-      btn.classList.remove('active');
-      btn.textContent = 'AWOOGA';
-      showToast('Awooga mode deactivated', 'info');
-    }
-    // If on search page, re-search with new mode
-    if ($('#search-page').classList.contains('active') && state.currentSearchQuery) {
-      if (state.searchMode === 'images') {
-        loadImageSearch(state.currentSearchQuery, state.currentSearchPage);
-      } else {
-        performSearch(state.currentSearchQuery, state.currentSearchPage);
-      }
-    }
-  }
-
   function updateBookmarkBtn() {
     const tab = state.tabs.find(t => t.id === state.activeTab);
     if (tab && tab.url && state.bookmarks.some(b => b.url === tab.url)) {
@@ -1673,6 +1487,21 @@ body {
     } else {
       $('#btn-bookmark').textContent = '\u2606';
     }
+  }
+
+  function renderRecentLinks() {
+    var el = $('#recent-links');
+    var recent = state.history.slice(0, 8);
+    if (recent.length === 0) {
+      el.innerHTML = '<div style="font-size:12px;color:var(--text-dim);grid-column:1/-1;text-align:center;">No recent pages</div>';
+      return;
+    }
+    el.innerHTML = recent.map(function(h) {
+      return '<div class="quick-link" data-url="' + escapeAttr(h.url) + '">' +
+        '<div class="ql-icon">' + escapeHtml((h.title || h.url).charAt(0).toUpperCase()) + '</div>' +
+        '<span style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px;">' + escapeHtml(h.title || h.url) + '</span>' +
+      '</div>';
+    }).join('');
   }
 
   function switchSidebar(panel) {
@@ -1730,84 +1559,6 @@ body {
     ).join('');
   }
 
-  function renderSearchResults() {
-    const queryEl = $('#search-query');
-    const list = $('#search-results-list');
-    if (state.currentSearchQuery) {
-      queryEl.innerHTML = '<div class="search-query-badge">Results for: ' + escapeHtml(state.currentSearchQuery) + (state.searchCached ? ' [cached]' : '') + '</div>';
-    }
-    if (state.searchResults.length === 0) {
-      list.innerHTML = '<div class="empty-state">No results found</div>';
-      return;
-    }
-    list.innerHTML = state.searchResults.map(r =>
-      `<div class="sidebar-item" data-url="${escapeAttr(r.link)}">
-        <div class="sidebar-item-content">
-          <div class="sidebar-item-title" style="color:var(--accent)">${escapeHtml(r.title)}</div>
-          <div class="sidebar-item-url">${escapeHtml(r.displayed_link || r.link)}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(r.snippet || '')}</div>
-        </div>
-      </div>`
-    ).join('');
-  }
-
-  function renderNtpResults() {
-    const el = $('#ntp-results');
-    if (!state.currentSearchQuery || state.searchResults.length === 0) {
-      el.innerHTML = '';
-      return;
-    }
-    el.innerHTML = '<div class="section-title">Search Results' + (state.searchCached ? ' [cached]' : '') + '</div>' +
-      state.searchResults.map(r =>
-        `<div class="ntp-result" data-url="${escapeAttr(r.link)}">
-          <div class="ntp-result-title">${escapeHtml(r.title)}</div>
-          <div class="ntp-result-url">${escapeHtml(r.displayed_link || r.link)}</div>
-          <div class="ntp-result-snippet">${escapeHtml(r.snippet || '')}</div>
-        </div>`
-      ).join('');
-  }
-
-  function renderRecentLinks() {
-    const el = $('#recent-links');
-    const recent = state.history.slice(0, 8);
-    if (recent.length === 0) {
-      el.innerHTML = '<div style="font-size:12px;color:var(--text-dim);grid-column:1/-1;text-align:center;">No recent pages</div>';
-      return;
-    }
-    el.innerHTML = recent.map(h =>
-      `<div class="quick-link" data-url="${escapeAttr(h.url)}">
-        <div class="ql-icon">${escapeHtml((h.title || h.url).charAt(0).toUpperCase())}</div>
-        <span style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px;">${escapeHtml(h.title || h.url)}</span>
-      </div>`
-    ).join('');
-  }
-
-  function renderDevtools() {
-    const content = $('#devtools-content');
-    const activePanel = document.querySelector('.dt-tab.active')?.dataset.dtpanel || 'network';
-    if (activePanel === 'network') {
-      content.innerHTML = state.devtoolsRequests.slice(0, 50).map(r =>
-        `<div class="dt-row">
-          <span class="dt-method">${r.method}</span>
-          <span class="dt-url">${escapeHtml(r.url)}</span>
-          <span class="dt-status ${typeof r.status === 'number' && r.status < 400 ? 'ok' : 'err'}">${r.status}</span>
-        </div>`
-      ).join('') || '<div style="color:var(--text-dim);padding:8px;">No requests yet</div>';
-    } else {
-      const tab = state.tabs.find(t => t.id === state.activeTab);
-      content.innerHTML = `
-        <div style="padding:8px;line-height:1.8;">
-          <div><strong>Active Tab:</strong> ${tab ? (tab.title || 'New Tab') : 'None'}</div>
-          <div><strong>Current URL:</strong> ${tab?.url || 'N/A'}</div>
-          <div><strong>Open Tabs:</strong> ${state.tabs.length}</div>
-          <div><strong>Bookmarks:</strong> ${state.bookmarks.length}</div>
-          <div><strong>History Entries:</strong> ${state.history.length}</div>
-          <div><strong>User:</strong> ${state.user?.loggedIn ? state.user.name : 'Not signed in'}</div>
-          <div><strong>Google OAuth:</strong> ${state.user?.configured !== false ? 'Configured' : 'Not configured'}</div>
-        </div>`;
-    }
-  }
-
   function escapeHtml(str) {
     if (!str) return '';
     const d = document.createElement('div');
@@ -1840,25 +1591,25 @@ body {
     const searchResultLink = e.target.closest('.search-result-title');
     if (searchResultLink) {
       const url = searchResultLink.dataset.srUrl;
-      if (url) navigateTo(url);
+      if (url) navigateTo(url, state.activeTab, true);
       return;
     }
     const sitelink = e.target.closest('.search-result-sitelinks a');
     if (sitelink) {
       const url = sitelink.dataset.srUrl;
-      if (url) navigateTo(url);
+      if (url) navigateTo(url, state.activeTab, true);
       return;
     }
     const inlineImg = e.target.closest('.ii-item');
     if (inlineImg) {
       const url = inlineImg.dataset.srUrl;
-      if (url) navigateTo(url);
+      if (url) navigateTo(url, state.activeTab, true);
       return;
     }
     const imageCard = e.target.closest('.image-card');
     if (imageCard) {
       const url = imageCard.dataset.srUrl;
-      if (url) navigateTo(url);
+      if (url) navigateTo(url, state.activeTab, true);
       return;
     }
     const rsItem = e.target.closest('.rs-item');
@@ -1894,22 +1645,9 @@ body {
       switchSidebar(sidebarTab.dataset.panel);
       return;
     }
-    const dtTab = e.target.closest('.dt-tab');
-    if (dtTab) {
-      $$('.dt-tab').forEach(t => t.classList.remove('active'));
-      dtTab.classList.add('active');
-      renderDevtools();
-      return;
-    }
     const quickLink = e.target.closest('.quick-link');
     if (quickLink) {
       const url = quickLink.dataset.url;
-      if (url) navigateTo(url);
-      return;
-    }
-    const ntpResult = e.target.closest('.ntp-result');
-    if (ntpResult) {
-      const url = ntpResult.dataset.url;
       if (url) navigateTo(url);
       return;
     }
@@ -1950,13 +1688,7 @@ body {
     if (state.settings.homeUrl) navigateTo(state.settings.homeUrl);
     else { const tab = state.tabs.find(t => t.id === state.activeTab); if (tab) { tab.url = ''; showNewTabPage(); persist(); } else createTab('', true); }
   });
-  $('#btn-awooga').addEventListener('click', toggleAwooga);
   $('#btn-bookmark').addEventListener('click', toggleBookmark);
-  $('#btn-devtools').addEventListener('click', () => {
-    const panel = $('#devtools-panel');
-    panel.classList.toggle('open');
-    if (panel.classList.contains('open')) renderDevtools();
-  });
   $('#new-tab-btn').addEventListener('click', () => createTab('', true));
 
   // Address bar
