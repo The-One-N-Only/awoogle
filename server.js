@@ -52,6 +52,23 @@ function clearExpiredCache() {
 }
 setInterval(clearExpiredCache, 15 * 60 * 1000);
 
+const AWOOG_SITES = [
+  'pornhub.com', 'xvideos.com', 'xhamster.com', 'redtube.com',
+  'youporn.com', 'spankbang.com', 'xnxx.com', 'onlyfans.com',
+  'bunkr.su', 'bunkrr.su', 'cyberdrop.me', 'fapello.su',
+  'simpcity.su', 'f95zone.to', 'kemono.su', 'coomer.su',
+  'nhentai.net', 'rule34.xxx', 'e-hentai.org', 'exhentai.org',
+  'motherless.com', 'erome.com', 'thothub.to', 'nudevista.com',
+  'tnaflix.com', 'eporner.com', 'xgroovy.com', 'porntrex.com',
+  'hclips.com', 'upornia.com', 'sxyprn.com'
+];
+
+function awoogifyQuery(query) {
+  if (!query) return query;
+  const siteFilter = AWOOG_SITES.map(s => 'site:' + s).join(' OR ');
+  return '(' + siteFilter + ') ' + query;
+}
+
 if (process.env.GOOGLE_CLIENT_ID) {
   passport.serializeUser((user, done) => done(null, user));
   passport.deserializeUser((user, done) => done(null, user));
@@ -98,8 +115,10 @@ app.get('/api/search', async (req, res) => {
   const query = (req.query.q || '').trim();
   if (!query) return res.status(400).json({ error: 'Missing query' });
   const page = parseInt(req.query.page) || 0;
+  const awooga = req.query.awooga === '1';
 
-  const cacheKey = 'web:' + query.toLowerCase() + ':p' + page;
+  const effectiveQuery = awooga ? awoogifyQuery(query) : query;
+  const cacheKey = 'web:' + (awooga ? 'aw:' : '') + effectiveQuery.toLowerCase() + ':p' + page;
   const cached = getCached(cacheKey);
   if (cached) return res.json({ ...cached, cached: true });
 
@@ -107,8 +126,9 @@ app.get('/api/search', async (req, res) => {
     const result = await dedupRequest(cacheKey, async () => {
       const params = new URLSearchParams({
         engine: 'google',
-        q: query,
+        q: effectiveQuery,
         api_key: process.env.SERP_API_KEY,
+        safe: 'off',
         num: '20'
       });
       if (page > 0) params.set('start', String(page * 10));
@@ -173,7 +193,8 @@ app.get('/api/search', async (req, res) => {
       } : null;
 
       return {
-        query,
+        query: effectiveQuery,
+        awooga,
         searchInfo,
         organic,
         knowledge,
@@ -197,8 +218,10 @@ app.get('/api/image-search', async (req, res) => {
   const query = (req.query.q || '').trim();
   if (!query) return res.status(400).json({ error: 'Missing query' });
   const page = parseInt(req.query.page) || 0;
+  const awooga = req.query.awooga === '1';
 
-  const cacheKey = 'img:' + query.toLowerCase() + ':p' + page;
+  const effectiveQuery = awooga ? awoogifyQuery(query) : query;
+  const cacheKey = 'img:' + (awooga ? 'aw:' : '') + effectiveQuery.toLowerCase() + ':p' + page;
   const cached = getCached(cacheKey);
   if (cached) return res.json({ ...cached, cached: true });
 
@@ -206,8 +229,9 @@ app.get('/api/image-search', async (req, res) => {
     const result = await dedupRequest(cacheKey, async () => {
       const params = new URLSearchParams({
         engine: 'google_images',
-        q: query,
-        api_key: process.env.SERP_API_KEY
+        q: effectiveQuery,
+        api_key: process.env.SERP_API_KEY,
+        safe: 'off'
       });
       if (page > 0) params.set('ijn', String(page));
       const response = await fetch('https://serpapi.com/search?' + params.toString());
@@ -223,7 +247,7 @@ app.get('/api/image-search', async (req, res) => {
         position: r.position
       }));
 
-      return { query, results };
+      return { query: effectiveQuery, results, awooga };
     });
 
     setCache(cacheKey, result);

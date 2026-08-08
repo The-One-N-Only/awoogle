@@ -144,6 +144,52 @@ body {
 .toolbar-btn:disabled { opacity: 0.35; cursor: default; }
 .toolbar-btn:disabled:hover { background: none; color: var(--text-muted); }
 
+#btn-awooga {
+  width: auto;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+#btn-awooga:hover { border-color: var(--error); color: var(--error); }
+#btn-awooga.active {
+  background: #f8717120;
+  border-color: var(--error);
+  color: var(--error);
+  animation: awoogaPulse 1.5s ease-in-out infinite;
+}
+@keyframes awoogaPulse {
+  0%, 100% { box-shadow: 0 0 4px #f8717140; }
+  50% { box-shadow: 0 0 14px #f87171, 0 0 24px #f8717160; }
+}
+
+#awooga-indicator {
+  display: none;
+  padding: 4px 12px;
+  background: #f8717120;
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+  color: var(--error);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+#awooga-indicator.show { display: inline-block; }
+
+.awooga-search-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 #address-bar-wrap {
   flex: 1;
   position: relative;
@@ -947,6 +993,7 @@ body {
   <button class="toolbar-btn" id="btn-forward" title="Forward (Alt+Right)" disabled>&#9654;</button>
   <button class="toolbar-btn" id="btn-refresh" title="Refresh (Ctrl+R)">&#8635;</button>
   <button class="toolbar-btn" id="btn-home" title="Home">&#8962;</button>
+  <button id="btn-awooga" title="Awooga Mode">AWOOGA</button>
   <div id="address-bar-wrap">
     <input id="address-bar" type="text" placeholder="Search or enter URL..." spellcheck="false">
   </div>
@@ -1011,7 +1058,10 @@ body {
     </div>
     <div id="search-page">
       <div id="search-page-header">
-        <span id="search-page-query"></span>
+        <div class="awooga-search-header">
+          <span id="search-page-query"></span>
+          <span id="awooga-indicator">AWOOGA</span>
+        </div>
       </div>
       <div id="search-mode-tabs">
         <button class="search-mode-tab active" data-smode="web">All</button>
@@ -1081,6 +1131,7 @@ body {
     imageResults: [],
     imageCached: false,
     currentSearchPage: 0,
+    awoogaMode: false,
     user: null,
     settings: { defaultEngine: 'google', homeUrl: '', restoreSession: true },
     devtoolsRequests: []
@@ -1288,15 +1339,21 @@ body {
 
     showSearchPage();
     $('#search-page-query').textContent = query;
+    if (state.awoogaMode) {
+      $('#awooga-indicator').classList.add('show');
+    } else {
+      $('#awooga-indicator').classList.remove('show');
+    }
     $('#search-results-main').innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:40px;">Searching...</div>';
     $('#search-results-sidebar').innerHTML = '';
     $('#image-search-results').style.display = 'none';
     $('#search-results-container').style.display = 'flex';
     $$('.search-mode-tab').forEach(t => t.classList.toggle('active', t.dataset.smode === 'web'));
 
-    addRequest('SEARCH', '/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage, 'PEND');
+    const awoogaParam = state.awoogaMode ? '&awooga=1' : '';
+    addRequest('SEARCH', '/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam, 'PEND');
 
-    apiGet('/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage).then(data => {
+    apiGet('/api/search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam).then(data => {
       if (!data || data.error) {
         state.searchData = null;
         state.searchResults = [];
@@ -1462,9 +1519,10 @@ body {
     $('#image-grid').innerHTML = '<div class="image-loading">Searching images...</div>';
     $('#image-pagination').innerHTML = '';
 
-    addRequest('IMGSEARCH', '/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage, 'PEND');
+    const awoogaParam = state.awoogaMode ? '&awooga=1' : '';
+    addRequest('IMGSEARCH', '/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam, 'PEND');
 
-    apiGet('/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage).then(data => {
+    apiGet('/api/image-search?q=' + encodeURIComponent(query) + '&page=' + state.currentSearchPage + awoogaParam).then(data => {
       if (!data || !data.results) {
         state.imageResults = [];
         $('#image-grid').innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:40px;">No images found</div>';
@@ -1584,6 +1642,28 @@ body {
     persist();
     renderBookmarks();
     updateBookmarkBtn();
+  }
+
+  function toggleAwooga() {
+    state.awoogaMode = !state.awoogaMode;
+    const btn = $('#btn-awooga');
+    if (state.awoogaMode) {
+      btn.classList.add('active');
+      btn.textContent = 'AWOOGA ON';
+      showToast('Awooga mode activated - searching explicit & leak sites only', 'error');
+    } else {
+      btn.classList.remove('active');
+      btn.textContent = 'AWOOGA';
+      showToast('Awooga mode deactivated', 'info');
+    }
+    // If on search page, re-search with new mode
+    if ($('#search-page').classList.contains('active') && state.currentSearchQuery) {
+      if (state.searchMode === 'images') {
+        loadImageSearch(state.currentSearchQuery, state.currentSearchPage);
+      } else {
+        performSearch(state.currentSearchQuery, state.currentSearchPage);
+      }
+    }
   }
 
   function updateBookmarkBtn() {
@@ -1870,6 +1950,7 @@ body {
     if (state.settings.homeUrl) navigateTo(state.settings.homeUrl);
     else { const tab = state.tabs.find(t => t.id === state.activeTab); if (tab) { tab.url = ''; showNewTabPage(); persist(); } else createTab('', true); }
   });
+  $('#btn-awooga').addEventListener('click', toggleAwooga);
   $('#btn-bookmark').addEventListener('click', toggleBookmark);
   $('#btn-devtools').addEventListener('click', () => {
     const panel = $('#devtools-panel');
